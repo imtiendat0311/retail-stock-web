@@ -1,0 +1,17 @@
+# Dependencies & build output
+node_modules/
+.next/
+out/
+dist/
+
+# Secrets & local runtime configuration
+.env
+.env.local
+.env.*.local
+data/
+
+# Misc
+*.tsbuildinfo
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    @apply bg-[#f0f0f0] text-[#111827] antialiased;
+    font-feature-settings: "tnum" on, "lnum" on;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 1-to-1 TABAS TrueOleDBGrid70 visual styling (matched to desktop screenshot) */
+.tabas-grid {
+  @apply w-full border-collapse text-[12px] bg-white;
+}
+.tabas-grid thead th {
+  @apply bg-[#dadbf2] text-[#111827] font-semibold border border-[#9aa2b8] px-2 py-1 whitespace-nowrap sticky top-0 z-10;
+}
+.tabas-grid thead tr.tabas-split-banner th {
+  @apply bg-[#99c2f5] text-[#0b2a5b] font-bold text-[13px] py-1 border border-[#6e94c2] text-center;
+}
+.tabas-grid thead tr.tabas-split-sub th {
+  @apply bg-[#b8d4f8] text-[#12305e] font-semibold text-[12px] py-1 border border-[#6e94c2] text-center;
+}
+.tabas-grid tbody td {
+  @apply border border-[#b7c0cf] px-2 py-[3px] whitespace-nowrap;
+}
+.tabas-grid tbody tr:nth-child(even) {
+  @apply bg-[#eef7f4];
+}
+.tabas-grid tbody tr:hover {
+  @apply bg-[#dbeafe];
+}
+.tabas-grid tbody tr.selected-row {
+  @apply bg-[#1d5fa7] text-white;
+}
+.tabas-grid tbody tr.selected-row td {
+  @apply border-[#14477e];
+}
+.tabas-split-divider {
+  border-left: 3px solid #111827 !important;
+}
+
+/* Classic Desktop Form Labels & Controls */
+.tabas-label {
+  @apply text-[12px] font-medium text-[#1f2937] whitespace-nowrap;
+}
+.tabas-input {
+  @apply px-2 py-1 rounded-[2px] border border-[#9aa5b5] bg-white text-[12px] text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#1f5ca8] focus:border-[#1f5ca8] disabled:bg-[#f0f1f3] disabled:text-slate-400;
+}
+.tabas-panel {
+  @apply bg-[#f2f3f5] border border-[#c6ccd6];
+}
+
+/* Classic raised desktop button */
+.tabas-win-btn {
+  @apply inline-flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-[2px] border border-[#8e97a4] bg-gradient-to-b from-[#fbfcfd] to-[#e4e7ec] hover:from-white hover:to-[#d7dce4] active:translate-y-[0.5px] text-[12px] font-semibold text-[#111827] shadow-[inset_0_1px_0_#fff] disabled:opacity-45 disabled:pointer-events-none whitespace-nowrap;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #e5e7eb;
+}
+::-webkit-scrollbar-thumb {
+  background: #a3abb8;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #7c8594;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body,
+  main {
+    background: white !important;
+    color: black !important;
+    padding: 0 !important;
+  }
+}
